@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Le domaine n'etant pas encore choisi, l'URL de base reste a remplacer avant publication. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://DOMAINE-A-DEFINIR/index.html</loc><priority>1.0</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/services.html</loc><priority>0.9</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/express.html</loc><priority>0.9</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/methode.html</loc><priority>0.7</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/realisations.html</loc><priority>0.7</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/a-propos.html</loc><priority>0.6</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/contact.html</loc><priority>0.8</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/mentions-legales.html</loc><priority>0.3</priority></url>
+  <url><loc>https://DOMAINE-A-DEFINIR/confidentialite.html</loc><priority>0.3</priority></url>
+</urlset>
