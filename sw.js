@@ -1,12 +1,13 @@
 /* DSBS service worker. Cache versionne, mise a jour non bloquante. */
-const VERSION = '1.0.0';
+const VERSION = '2.0.0';
 const CACHE = 'dsbs-' + VERSION;
 const CORE = [
-  './', './index.html', './services.html', './methode.html', './express.html',
-  './realisations.html', './a-propos.html', './contact.html',
-  './mentions-legales.html', './confidentialite.html', './404.html', './offline.html',
-  './assets/styles.css', './assets/app.js', './assets/favicon.svg',
-  './assets/icons/icon-192.png', './manifest.webmanifest'
+  './', './index.html', './services.html', './methode.html', './a-propos.html',
+  './realisations.html', './ia-automatisation.html', './tech-ai.html', './express.html',
+  './contact.html', './mentions-legales.html', './confidentialite.html', './404.html',
+  './offline.html', './assets/styles.css', './assets/app.js',
+  './assets/fonts/dsbs-sans-regular.woff2', './assets/fonts/dsbs-sans-bold.woff2',
+  './assets/favicon.svg', './assets/icons/icon-192.png', './manifest.webmanifest'
 ];
 
 self.addEventListener('install', (e) => {

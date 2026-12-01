@@ -3,108 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Contact et diagnostic gratuit | DSBS</title>
-<meta name="description" content="Écrivez-nous sur WhatsApp ou par e-mail. Diagnostic gratuit pour identifier ce qui bloque vos ventes, sans engagement.">
-<meta name="theme-color" content="#0a0f0d">
+<title>Contact et demande de devis | DSBS</title>
+<meta name="description" content="Écrivez à DSBS sur WhatsApp ou par e-mail. Formulaire de demande sans stockage serveur, réponse dans la journée.">
+<link rel="canonical" href="https://dsbs-site.vercel.app/contact.html">
+<meta name="theme-color" content="#070d0b">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Contact | DSBS">
-<meta property="og:description" content="Contacter Digital Systems Builder Solutions : WhatsApp, e-mail, Instagram, YouTube. Diagnostic gratuit pour les commerces et PME.">
-<meta property="og:image" content="assets/og-image.png">
+<meta property="og:site_name" content="Digital Systems Builder Solutions">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Contact et demande de devis | DSBS">
+<meta property="og:description" content="Écrivez à DSBS sur WhatsApp ou par e-mail. Formulaire de demande sans stockage serveur, réponse dans la journée.">
+<meta property="og:url" content="https://dsbs-site.vercel.app/contact.html">
+<meta property="og:image" content="https://dsbs-site.vercel.app/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Contact et demande de devis | DSBS">
+<meta name="twitter:description" content="Écrivez à DSBS sur WhatsApp ou par e-mail. Formulaire de demande sans stockage serveur, réponse dans la journée.">
+<meta name="twitter:image" content="https://dsbs-site.vercel.app/assets/og-image.png">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="stylesheet" href="assets/styles.css">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Contact et diagnostic gratuit | DSBS">
-<meta name="twitter:description" content="Écrivez-nous sur WhatsApp ou par e-mail. Diagnostic gratuit pour identifier ce qui bloque vos ventes, sans engagement.">
-<meta name="twitter:image" content="assets/og-image.png">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="apple-mobile-web-app-title" content="DSBS">
+<link rel="preload" href="assets/fonts/dsbs-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dsbs-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
-
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
-    <nav class="nav-links" id="nav" aria-label="Navigation principale">
-      <a href="index.html">Accueil</a>
-      <a href="services.html">Services</a>
-      <a href="methode.html">Méthode</a>
-      <a href="realisations.html">Réalisations</a>
-      <a href="express.html">Express</a>
-      <a href="contact.html">Contact</a>
-    </nav>
-  </div>
-</header>
-<main id="main">
-<section class="hero"><div class="wrap">
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
+<nav class="nav-links" id="nav" aria-label="Navigation principale">
+<a href="index.html">Accueil</a>
+<a href="services.html">Services</a>
+<a href="realisations.html">Réalisations</a>
+<a href="ia-automatisation.html">IA</a>
+<a href="tech-ai.html">TECH & AI</a>
+<a href="express.html">EXPRESS</a>
+<a href="a-propos.html">À propos</a>
+<a class="btn btn--primary btn--sm" href="contact.html">Contact</a>
+</nav></div></header><main id="main">
+<section class="section--tight"><div class="wrap">
 <p class="eyebrow">Contact</p>
-<h1>Parlons de votre activité</h1>
-<p class="lead">Le plus simple reste WhatsApp. Le formulaire ci-dessous prépare le message pour vous.</p>
+<h1 class="display" style="font-size:clamp(2.1rem,4.4vw,3.4rem);max-width:18ch">Parlons de votre activité.</h1>
+<p class="lede" style="margin-top:22px">Décrivez votre situation en quelques lignes. La réponse arrive sur WhatsApp, généralement dans la journée.</p>
 </div></section>
-<section class="tight"><div class="wrap narrow">
-<form id="diag-form">
-<div><label for="nom">Votre nom</label><input id="nom" name="nom" type="text" autocomplete="name" required></div>
-<div><label for="activite">Votre activité</label><input id="activite" name="activite" type="text" placeholder="Boutique, restaurant, atelier..." required></div>
-<div><label for="ville">Ville</label><input id="ville" name="ville" type="text" value="Ouagadougou"></div>
-<div><label for="besoin">Votre besoin principal</label>
+
+<section class="section" style="padding-top:0"><div class="wrap"><div class="split">
+<div>
+<h2 style="margin-bottom:18px">Formulaire de demande</h2>
+<form class="form" id="devis" novalidate>
+<div class="field"><label for="nom">Votre nom</label><input id="nom" name="nom" autocomplete="name" required></div>
+<div class="field"><label for="activite">Votre activité</label><input id="activite" name="activite" placeholder="Boutique, restaurant, association…"></div>
+<div class="field"><label for="ville">Ville</label><input id="ville" name="ville" autocomplete="address-level2"></div>
+<div class="field"><label for="besoin">Votre besoin</label>
 <select id="besoin" name="besoin">
-<option>Je ne sais pas encore</option>
-<option>Être trouvé en ligne</option>
-<option>Organiser mes commandes</option>
-<option>Automatiser mes relances</option>
-<option>Une vidéo de présentation</option>
-</select></div>
-<div><label for="detail">Précisez en une phrase</label><textarea id="detail" name="detail" placeholder="Exemple : mes commandes arrivent sur WhatsApp et je perds le fil."></textarea></div>
-<button class="btn" type="submit">Préparer le message WhatsApp</button>
-<p class="hint">Le bouton ouvre WhatsApp avec votre message prérempli. Aucune donnée n'est envoyée à un serveur DSBS.</p>
+<option>Site vitrine</option><option>Application ou outil métier</option>
+<option>IA et automatisation</option><option>BUSINESS EXPRESS</option><option>Autre</option></select></div>
+<div class="field"><label for="detail">Précisez</label><textarea id="detail" name="detail" placeholder="Ce qui vous prend du temps, ce qui se perd aujourd'hui…"></textarea></div>
+<button class="btn btn--primary" type="submit">Envoyer sur WhatsApp</button>
+<p class="form-note">Ce formulaire n'enregistre rien sur un serveur : il prépare un message WhatsApp que vous envoyez vous-même.</p>
 </form>
-<h2 style="margin-top:38px">Autres moyens</h2>
-<table>
-<tr><th>Canal</th><th>Coordonnées</th></tr>
-<tr><td>WhatsApp</td><td><a href="https://wa.me/22664555112?text=DIAGNOSTIC">+226 64 55 51 12</a></td></tr>
-<tr><td>E-mail</td><td><a href="mailto:digitalsystembuildersolutions@gmail.com">digitalsystembuildersolutions@gmail.com</a></td></tr>
-<tr><td>Instagram</td><td><a href="https://www.instagram.com/abdoul_wahab_officiel">@abdoul_wahab_officiel</a></td></tr>
-<tr><td>YouTube</td><td><a href="https://www.youtube.com/@digitalsystemsbuildersolutions">@digitalsystemsbuildersolutions</a></td></tr>
-</table>
-</div></section>
-</main>
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <div class="brand"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></div>
-        <p style="margin-top:14px;font-size:14px">Systèmes numériques simples pour les commerces et PME. Ouagadougou, Burkina Faso.</p>
-      </div>
-      <div>
-        <h3>Services</h3>
-        <ul>
-          <li><a href="services.html">Présence en ligne</a></li>
-          <li><a href="services.html">Organisation des commandes</a></li>
-          <li><a href="services.html">Automatisation et IA</a></li>
-          <li><a href="express.html">BUSINESS EXPRESS</a></li>
-        </ul>
-      </div>
-      <div>
-        <h3>Contact</h3>
-        <ul>
-          <li><a href="https://wa.me/22664555112?text=DIAGNOSTIC">WhatsApp +226 64 55 51 12</a></li>
-          <li><a href="mailto:digitalsystembuildersolutions@gmail.com">Écrire un e-mail</a></li>
-          <li><a href="https://www.instagram.com/abdoul_wahab_officiel">Instagram</a></li>
-          <li><a href="https://www.youtube.com/@digitalsystemsbuildersolutions">YouTube</a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="legal">
-      <span>© 2026 Digital Systems Builder Solutions</span>
-      <a href="mentions-legales.html">Mentions légales</a>
-      <a href="confidentialite.html">Confidentialité</a>
-    </div>
-  </div>
-</footer>
+</div>
+<div>
+<h2 style="margin-bottom:18px">Coordonnées</h2>
+<div class="contact-list">
+<a href="https://wa.me/22664555112?text=Bonjour%20DSBS"><span>WhatsApp</span><span>+226 64 55 51 12</span></a>
+<a href="mailto:digitalsystembuildersolutions@gmail.com"><span>E-mail</span><span>digitalsystembuildersolutions@gmail.com</span></a>
+<a href="https://www.instagram.com/abdoul_wahab_officiel"><span>Instagram</span><span>@abdoul_wahab_officiel</span></a>
+<a href="https://www.youtube.com/@digitalsystemsbuildersolutions"><span>YouTube</span><span>@digitalsystemsbuildersolutions</span></a>
+<div><span>Localisation</span><span>Ouagadougou, Burkina Faso</span></div>
+</div>
+<p class="small" style="margin-top:18px">Aucun créneau de rendez-vous n'est automatisé pour l'instant : nous convenons de l'horaire par message.</p>
+</div>
+</div></div></section>
+</main><footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
+<p class="small" style="margin-top:14px;max-width:34ch">Systèmes numériques, intelligence artificielle et automatisation pour les entreprises, commerces et organisations. Ouagadougou, Burkina Faso.</p></div>
+<div><h3>Explorer</h3><ul>
+<li><a href="services.html">Services</a></li><li><a href="methode.html">Méthode</a></li>
+<li><a href="realisations.html">Réalisations</a></li><li><a href="ia-automatisation.html">IA et automatisation</a></li>
+<li><a href="tech-ai.html">DSBS TECH &amp; AI</a></li><li><a href="express.html">BUSINESS EXPRESS</a></li>
+<li><a href="a-propos.html">À propos</a></li></ul></div>
+<div><h3>Contact</h3><ul>
+<li><a href="https://wa.me/22664555112?text=Bonjour%20DSBS">WhatsApp +226 64 55 51 12</a></li>
+<li><a href="mailto:digitalsystembuildersolutions@gmail.com">Écrire un e-mail</a></li>
+<li><a href="contact.html">Formulaire de demande</a></li>
+<li><a href="https://www.instagram.com/abdoul_wahab_officiel">Instagram</a></li>
+<li><a href="https://www.youtube.com/@digitalsystemsbuildersolutions">YouTube</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Digital Systems Builder Solutions</span>
+<span>Ouagadougou, Burkina Faso</span>
+<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/22664555112?text=Bonjour%20DSBS" aria-label="Discuter avec DSBS sur WhatsApp">WhatsApp</a>
 <script src="assets/app.js" defer></script>
-</body>
-</html>
+</body></html>

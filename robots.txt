@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://dsbs-site.vercel.app/sitemap.xml

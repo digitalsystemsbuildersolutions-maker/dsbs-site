@@ -1,18 +1,54 @@
 {
   "brand": "Digital Systems Builder Solutions",
   "shortName": "DSBS",
-  "baseUrl": null,
+  "baseUrl": "https://dsbs-site.vercel.app",
   "locale": "fr",
   "pages": [
-    { "path": "index.html", "priority": "1.0", "changefreq": "monthly" },
-    { "path": "services.html", "priority": "0.9", "changefreq": "monthly" },
-    { "path": "express.html", "priority": "0.9", "changefreq": "monthly" },
-    { "path": "methode.html", "priority": "0.7", "changefreq": "yearly" },
-    { "path": "realisations.html", "priority": "0.7", "changefreq": "monthly" },
-    { "path": "a-propos.html", "priority": "0.6", "changefreq": "yearly" },
-    { "path": "contact.html", "priority": "0.8", "changefreq": "yearly" },
-    { "path": "mentions-legales.html", "priority": "0.2", "changefreq": "yearly" },
-    { "path": "confidentialite.html", "priority": "0.2", "changefreq": "yearly" }
+    {
+      "path": "index.html",
+      "priority": "1.0",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "services.html",
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "express.html",
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "methode.html",
+      "priority": "0.7",
+      "changefreq": "yearly"
+    },
+    {
+      "path": "realisations.html",
+      "priority": "0.7",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "a-propos.html",
+      "priority": "0.6",
+      "changefreq": "yearly"
+    },
+    {
+      "path": "contact.html",
+      "priority": "0.8",
+      "changefreq": "yearly"
+    },
+    {
+      "path": "mentions-legales.html",
+      "priority": "0.2",
+      "changefreq": "yearly"
+    },
+    {
+      "path": "confidentialite.html",
+      "priority": "0.2",
+      "changefreq": "yearly"
+    }
   ],
   "_comment": "baseUrl doit rester null tant que le domaine n'est pas choisi. Une fois fourni (exemple https://dsbs.bf, sans slash final), lancer : node tools/apply-domain.mjs"
 }
