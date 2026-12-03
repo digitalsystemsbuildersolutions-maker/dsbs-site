@@ -15,6 +15,11 @@
       "changefreq": "monthly"
     },
     {
+      "path": "diagnostic.html",
+      "priority": "0.9",
+      "changefreq": "monthly"
+    },
+    {
       "path": "express.html",
       "priority": "0.9",
       "changefreq": "monthly"
