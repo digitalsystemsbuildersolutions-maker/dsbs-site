@@ -1,7 +1,7 @@
 {
   "brand": "Digital Systems Builder Solutions",
   "shortName": "DSBS",
-  "baseUrl": "https://dsbs-site.vercel.app",
+  "baseUrl": null,
   "locale": "fr",
   "pages": [
     {
@@ -48,7 +48,17 @@
       "path": "confidentialite.html",
       "priority": "0.2",
       "changefreq": "yearly"
+    },
+    {
+      "path": "ia-automatisation.html",
+      "priority": "0.8",
+      "changefreq": "monthly"
+    },
+    {
+      "path": "tech-ai.html",
+      "priority": "0.8",
+      "changefreq": "monthly"
     }
   ],
-  "_comment": "baseUrl doit rester null tant que le domaine n'est pas choisi. Une fois fourni (exemple https://dsbs.bf, sans slash final), lancer : node tools/apply-domain.mjs"
+  "_comment": "baseUrl reste null tant que le domaine officiel n'est pas choisi : aucun canonical absolu n'est emis. Renseigner baseUrl (exemple https://dsbs.bf, sans slash final) puis lancer node tools/apply-domain.mjs"
 }

@@ -1,14 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://dsbs-site.vercel.app/</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/services.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/methode.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/a-propos.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/realisations.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/ia-automatisation.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/tech-ai.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/express.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/contact.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/mentions-legales.html</loc></url>
-  <url><loc>https://dsbs-site.vercel.app/confidentialite.html</loc></url>
+  <!-- baseUrl non defini : aucune URL absolue emise -->
 </urlset>
