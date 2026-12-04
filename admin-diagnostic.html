@@ -26,67 +26,42 @@ table.admin tr:hover td{background:rgba(255,255,255,.02)}
 </style>
 </head>
 <body>
-<header class="site-header"><div class="wrap nav">
-  <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Espace interne</small></span></a>
-  <nav class="nav-links" aria-label="Navigation interne"><a href="index.html">Retour au site</a></nav>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap head">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>DSBS <span>· espace interne</span></a>
 </div></header>
-<main id="main"><section class="section--tight"><div class="wrap">
-  <p class="eyebrow">Espace interne · prototype</p>
-  <h1 class="display" style="font-size:clamp(1.7rem,3.4vw,2.6rem)">Demandes de diagnostic</h1>
-  <p class="small" style="max-width:70ch">Prototype d'interface. Les six demandes affichées sont <strong>fictives</strong> et servent uniquement à valider l'ergonomie. Aucune connexion à Supabase, aucune donnée réelle. Cette page est en noindex et n'est liée depuis aucune page publique.</p>
+<main id="main" class="section">
+<div class="wrap">
 
-  <div class="admin-top">
-    <div class="field"><label for="q">Recherche</label><input id="q" placeholder="Entreprise, ville, référence"></div>
-    <div class="field"><label for="f-statut">Statut</label><select id="f-statut"><option value="">Tous</option></select></div>
-    <div class="field"><label for="f-secteur">Secteur</label><select id="f-secteur"><option value="">Tous</option></select></div>
-    <div class="field"><label for="f-ville">Ville</label><select id="f-ville"><option value="">Toutes</option></select></div>
-  </div>
+<section id="auth" class="card" style="max-width:440px;margin:0 auto;padding:28px;display:grid;gap:14px">
+<h1 class="display" style="font-size:1.6rem">Accès réservé</h1>
+<p class="small">Espace interne DSBS. Authentification obligatoire. Aucune donnée n'est affichée sans session administrateur validée.</p>
+<form id="login-form" class="form" novalidate>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn btn--primary" type="submit">Se connecter</button>
+<p class="form-note" id="auth-msg" role="status" aria-live="polite"></p>
+</form>
+</section>
 
-  <p class="small" id="count"></p>
-  <table class="admin"><thead><tr><th>Référence</th><th>Entreprise</th><th>Ville</th><th>Secteur</th><th>Score</th><th>Statut</th><th>Reçue</th></tr></thead>
-  <tbody id="rows"></tbody></table>
-  <div class="detail" id="detail" hidden></div>
-</section></main>
-<footer class="site-footer"><div class="wrap"><p class="small">Prototype interne DSBS · données fictives · <a href="confidentialite.html">Confidentialité</a></p></div></footer>
-<script>
-const DEMO = [
-  {ref:'DSBS-20261201-A1B2',ent:'Boutique Wend-Panga',ville:'Ouagadougou',secteur:'Commerce et boutique',score:46,statut:'nouveau',date:'2026-12-01',besoins:['site','visuels'],probleme:'Aucune présence en ligne, ventes uniquement par téléphone.',contact:'Awa K.',tel:'+226 70 00 00 01'},
-  {ref:'DSBS-20261201-C3D4',ent:'Maquis Le Baobab',ville:'Bobo-Dioulasso',secteur:'Restauration et maquis',score:38,statut:'a_examiner',date:'2026-12-01',besoins:['site','social'],probleme:'Menu non consultable en ligne, clients demandent souvent les prix.',contact:'Issa T.',tel:'+226 76 00 00 02'},
-  {ref:'DSBS-20261202-E5F6',ent:'Atelier Faso Bois',ville:'Ouagadougou',secteur:'Artisanat et métiers manuels',score:57,statut:'contact_a_effectuer',date:'2026-12-02',besoins:['site','gestion'],probleme:'Devis manuscrits, perte de commandes.',contact:'Salif O.',tel:'+226 78 00 00 03'},
-  {ref:'DSBS-20261202-G7H8',ent:'Salon Éclat',ville:'Ouagadougou',secteur:'Salon de coiffure ou beauté',score:64,statut:'en_discussion',date:'2026-12-02',besoins:['site','automatisation'],probleme:'Rendez-vous gérés par messages, doublons fréquents.',contact:'Mariam S.',tel:'+226 71 00 00 04'},
-  {ref:'DSBS-20261203-I9J0',ent:'Cabinet Faso Conseil',ville:'Ouagadougou',secteur:'Services aux entreprises',score:72,statut:'proposition_preparee',date:'2026-12-03',besoins:['site','ia'],probleme:'Site obsolète, aucune génération de prospects.',contact:'Paul Z.',tel:'+226 75 00 00 05'},
-  {ref:'DSBS-20261203-K1L2',ent:'Coopérative Songtaaba',ville:'Koudougou',secteur:'Association ou organisation',score:41,statut:'non_retenu',date:'2026-12-03',besoins:['communication'],probleme:'Peu de visibilité auprès des partenaires.',contact:'Rasmata B.',tel:'+226 79 00 00 06'}
-];
-const LABEL = {nouveau:'Nouveau',a_examiner:'À examiner',contact_a_effectuer:'Contact à effectuer',en_discussion:'En discussion',proposition_preparee:'Proposition préparée',client_converti:'Client converti',non_retenu:'Non retenu',archive:'Archivé'};
-const CLS = s => s==='nouveau' ? 'st--new' : (s==='non_retenu'||s==='archive'||s==='client_converti' ? 'st--done' : 'st--work');
-function fill(sel, values){ const el=document.getElementById(sel); values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=LABEL[v]||v;el.appendChild(o);}); }
-fill('f-statut',[...new Set(DEMO.map(d=>d.statut))]);
-fill('f-secteur',[...new Set(DEMO.map(d=>d.secteur))].sort());
-fill('f-ville',[...new Set(DEMO.map(d=>d.ville))].sort());
-function render(){
-  const q=document.getElementById('q').value.toLowerCase();
-  const st=document.getElementById('f-statut').value, se=document.getElementById('f-secteur').value, vi=document.getElementById('f-ville').value;
-  const list=DEMO.filter(d=>(!q||(d.ent+d.ville+d.ref).toLowerCase().includes(q))&&(!st||d.statut===st)&&(!se||d.secteur===se)&&(!vi||d.ville===vi));
-  document.getElementById('count').textContent=list.length+' demande(s) affichée(s) sur '+DEMO.length;
-  document.getElementById('rows').innerHTML=list.map(d=>`<tr data-ref="${d.ref}" style="cursor:pointer"><td><code>${d.ref}</code></td><td>${d.ent}</td><td>${d.ville}</td><td>${d.secteur}</td><td>${d.score}/100</td><td><span class="st ${CLS(d.statut)}">${LABEL[d.statut]}</span></td><td>${d.date}</td></tr>`).join('');
-}
-document.getElementById('rows').addEventListener('click',e=>{
-  const tr=e.target.closest('tr'); if(!tr) return;
-  const d=DEMO.find(x=>x.ref===tr.dataset.ref);
-  const el=document.getElementById('detail'); el.hidden=false;
-  el.innerHTML=`<p class="eyebrow">${d.ref}</p><h2 style="margin:0 0 6px;font-size:1.3rem">${d.ent}</h2>
-  <p class="small">${d.secteur} · ${d.ville} · reçue le ${d.date}</p>
-  <p style="margin-top:14px"><strong>Problème déclaré :</strong> ${d.probleme}</p>
-  <p><strong>Besoins :</strong> ${d.besoins.join(', ')}</p>
-  <p><strong>Contact :</strong> ${d.contact} · ${d.tel}</p>
-  <div class="field" style="max-width:320px;margin-top:16px"><label for="d-statut">Statut</label>
-  <select id="d-statut">${Object.keys(LABEL).map(k=>`<option value="${k}" ${k===d.statut?'selected':''}>${LABEL[k]}</option>`).join('')}</select></div>
-  <div class="field" style="margin-top:14px"><label for="d-note">Note interne</label><textarea id="d-note" placeholder="Note visible uniquement par DSBS"></textarea></div>
-  <p class="small">Prototype : le changement de statut n'est pas persisté.</p>`;
-  el.scrollIntoView({behavior:'smooth',block:'nearest'});
-});
-['q','f-statut','f-secteur','f-ville'].forEach(id=>document.getElementById(id).addEventListener('input',render));
-render();
-</script>
+<section id="app" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 class="display" style="font-size:1.6rem;margin:0">Demandes de diagnostic</h2>
+<button class="btn btn--ghost btn--sm" id="logout" type="button">Se déconnecter</button>
+</div>
+<p class="small" id="who"></p>
+<div class="grid-2" style="margin:18px 0">
+<div class="card" style="padding:16px"><span class="small">Demandes</span><p class="display" style="font-size:1.8rem;margin:4px 0 0" id="kpi-total">0</p></div>
+<div class="card" style="padding:16px"><span class="small">Nouvelles</span><p class="display" style="font-size:1.8rem;margin:4px 0 0" id="kpi-new">0</p></div>
+</div>
+<div class="field" style="max-width:420px"><label for="q">Rechercher</label><input id="q" placeholder="Référence, entreprise, ville"></div>
+<p class="form-note" id="list-msg" role="status" aria-live="polite"></p>
+<ul class="rows" id="rows" style="margin-top:14px"></ul>
+</section>
+
+</div>
+</main>
+<script src="assets/config.js" defer></script>
+<script src="assets/admin.js" defer></script>
 </body>
 </html>
