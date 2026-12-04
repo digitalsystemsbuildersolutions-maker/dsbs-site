@@ -1,31 +1,29 @@
-# Diagnostic client DSBS — documentation technique
+# Diagnostic client DSBS — documentation d'exploitation
 
-## État
+## Environnement Supabase
 
-Interface livrée et testée en local. Base Supabase : **non créée**, migration écrite mais **non appliquée**. Aucune donnée réelle collectée.
+Projet : dsbs-diagnostic-dev, référence nzorjnnqivpaijybfepx, région eu-west-3 (Paris), offre gratuite.
+Organisation : digitalsystemsbuildersolutions-maker's Org.
+Migration 0001 : huit tables, RLS sur les huit, fonction submit_diagnostic.
+Migration 0002 : retrait de tous les privilèges de anon sur les tables, séquences et fonctions, puis autorisation de la seule fonction.
 
-## Parcours
+## Modèle
 
-`diagnostic.html` : cinq étapes, validation par étape, brouillon de session, calcul de score côté navigateur, synthèse et envoi WhatsApp prérempli.
+business_profiles, diagnostic_submissions, diagnostic_answers, diagnostic_results, consent_records, prospects, lead_activities, service_recommendations.
+Clés étrangères en cascade depuis business_profiles et diagnostic_submissions.
 
-Le score (0-100) est explicable et repose uniquement sur les réponses : présence en ligne 30, organisation 20, clarté du projet 30, suivi 20. Ce n'est pas un audit technique.
+## Sécurité vérifiée
 
-## Modèle de données
+Lecture anonyme : refusée, code 42501. Écriture anonyme : refusée, code 42501. Consentement absent : rejet, code P0001. Donnée invalide : erreur 22P02 et aucune ligne partielle. Clé présente dans le navigateur : la clé anonyme uniquement, protégée par le durcissement. La clé service_role n'est nulle part dans le dépôt.
 
-Huit tables dans `supabase/migrations/0001_diagnostic.sql` : business_profiles, diagnostic_submissions, diagnostic_answers, diagnostic_results, consent_records, prospects, lead_activities, service_recommendations.
+## Variables
 
-## Sécurité
-
-RLS activée sur les huit tables. Aucune politique pour `anon` : lecture et écriture directes refusées. Seule la fonction `submit_diagnostic(jsonb)` est exécutable par `anon`, en `security definer`, avec vérification du consentement et écriture atomique. Les utilisateurs authentifiés disposent d'une politique complète pour l'espace interne.
-
-## Reste à faire avant collecte réelle
-
-1. Créer le projet Supabase (gratuit) et choisir la région.
-2. Appliquer la migration.
-3. Brancher `diagnostic.html` sur `submit_diagnostic` via la clé anon.
-4. Protéger l'administration par authentification Supabase.
-5. Ajouter une limitation de débit côté Edge Function.
+assets/config.js contient SUPABASE_URL et SUPABASE_ANON_KEY. Ce sont des valeurs publiques par conception. Aucune autre variable n'est nécessaire côté navigateur.
 
 ## Sauvegarde
 
-Supabase fournit des sauvegardes quotidiennes sur les offres payantes ; sur l'offre gratuite, exporter régulièrement avec `pg_dump` via la chaîne de connexion, et conserver les exports hors du projet.
+Supabase réalise des sauvegardes quotidiennes sur l'offre gratuite avec rétention courte. Export manuel possible via l'API de gestion. Recommandation : export hebdomadaire des huit tables avant toute mise en production réelle.
+
+## Maintenance
+
+Appliquer les migrations dans l'ordre depuis supabase/migrations. Ne jamais accorder de privilège direct à anon : passer par une fonction security definer.
