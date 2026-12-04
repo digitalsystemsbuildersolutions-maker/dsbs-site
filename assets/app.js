@@ -171,37 +171,81 @@
     e.preventDefault();
     for (var i = 0; i < steps.length; i++) { if (!validateStep(i)) { show(i); return; } }
     var s = score();
-    var id = 'DSBS-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
-    document.getElementById('res-id').textContent = 'Demande ' + id + ' · ' + form.nomEntreprise.value.trim() + ' · ' + form.ville.value.trim();
-    document.getElementById('res-score').textContent = s.total;
-    document.getElementById('res-bars').innerHTML = s.bars.map(function (b) {
-      var pct = Math.round((b[1] / b[2]) * 100);
-      return '<li><span>' + b[0] + '</span><span class="track"><span class="fill" style="width:' + pct + '%"></span></span><span>' + b[1] + '/' + b[2] + '</span></li>';
-    }).join('');
     var needs = s.needs.length ? s.needs : ['autre'];
-    document.getElementById('res-priorites').innerHTML = needs.slice(0, 3).map(function (n) {
-      var m = MAP[n] || MAP.autre;
-      return '<li><span class="tag">Priorité</span><div><strong>' + m[0] + '</strong><p>' + m[2] + '</p></div></li>';
-    }).join('');
-    document.getElementById('res-services').innerHTML = needs.slice(0, 3).map(function (n) {
-      var m = MAP[n] || MAP.autre;
-      return '<li><a href="' + m[1] + '">' + m[0] + '</a><p>Voir ce que DSBS propose pour ce besoin.</p></li>';
-    }).join('');
-    var txt = 'Bonjour DSBS, voici mon diagnostic ' + id + '.\n'
-      + 'Entreprise : ' + form.nomEntreprise.value.trim() + ' (' + form.secteur.value + ', ' + form.ville.value.trim() + ')\n'
-      + 'Responsable : ' + form.responsable.value.trim() + '\n'
-      + 'Score de maturité : ' + s.total + '/100\n'
-      + 'Besoins : ' + needs.map(function (n) { return (MAP[n] || MAP.autre)[0]; }).join(', ') + '\n'
-      + 'Problème : ' + form.probleme.value.trim() + '\n'
-      + 'Objectif : ' + (form.objectif.value.trim() || 'non précisé') + '\n'
-      + 'Délai : ' + (form.delai.value || 'non précisé') + ' · Budget : ' + (form.budget.value || 'à discuter') + '\n'
-      + 'Contact : ' + form.contact.value.trim() + ' · ' + form.whatsapp.value.trim();
-    document.getElementById('res-wa').href = 'https://wa.me/22664555112?text=' + encodeURIComponent(txt);
-    form.hidden = true;
-    var res = document.getElementById('diag-result');
-    res.hidden = false;
-    res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-    try { sessionStorage.removeItem('dsbs-diag-draft'); } catch (err) {}
+    var localId = 'DSBS-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.random().toString(36).slice(2, 6).toUpperCase();
+
+    function renderResult(ref, saved) {
+      document.getElementById('res-id').textContent = 'Demande ' + ref + ' · ' + form.nomEntreprise.value.trim() + ' · ' + form.ville.value.trim();
+      document.getElementById('res-score').textContent = s.total;
+      document.getElementById('res-bars').innerHTML = s.bars.map(function (b) {
+        var pct = Math.round((b[1] / b[2]) * 100);
+        return '<li><span>' + b[0] + '</span><span class="track"><span class="fill" style="width:' + pct + '%"></span></span><span>' + b[1] + '/' + b[2] + '</span></li>';
+      }).join('');
+      document.getElementById('res-priorites').innerHTML = needs.slice(0, 3).map(function (n) {
+        var m = MAP[n] || MAP.autre;
+        return '<li><span class="tag">Priorité</span><div><strong>' + m[0] + '</strong><p>' + m[2] + '</p></div></li>';
+      }).join('');
+      document.getElementById('res-services').innerHTML = needs.slice(0, 3).map(function (n) {
+        var m = MAP[n] || MAP.autre;
+        return '<li><a href="' + m[1] + '">' + m[0] + '</a><p>Voir ce que DSBS propose pour ce besoin.</p></li>';
+      }).join('');
+      var txt = 'Bonjour DSBS, voici mon diagnostic ' + ref + '.\n'
+        + 'Entreprise : ' + form.nomEntreprise.value.trim() + ' (' + form.secteur.value + ', ' + form.ville.value.trim() + ')\n'
+        + 'Responsable : ' + form.responsable.value.trim() + '\n'
+        + 'Score de maturité : ' + s.total + '/100\n'
+        + 'Besoins : ' + needs.map(function (n) { return (MAP[n] || MAP.autre)[0]; }).join(', ') + '\n'
+        + 'Problème : ' + form.probleme.value.trim() + '\n'
+        + 'Objectif : ' + (form.objectif.value.trim() || 'non précisé') + '\n'
+        + 'Délai : ' + (form.delai.value || 'non précisé') + ' · Budget : ' + (form.budget.value || 'à discuter') + '\n'
+        + 'Contact : ' + form.contact.value.trim() + ' · ' + form.whatsapp.value.trim();
+      document.getElementById('res-wa').href = 'https://wa.me/22664555112?text=' + encodeURIComponent(txt);
+      var note = document.getElementById('res-save');
+      if (note) {
+        note.hidden = false;
+        note.textContent = saved
+          ? 'Demande enregistrée. Référence ' + ref + '. DSBS vous répond sous 24 heures ouvrées.'
+          : "Enregistrement indisponible pour le moment. Votre demande n'a pas été transmise : envoyez-la sur WhatsApp ci-dessous.";
+      }
+      form.hidden = true;
+      var res = document.getElementById('diag-result');
+      res.hidden = false;
+      res.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      try { sessionStorage.removeItem('dsbs-diag-draft'); } catch (err) {}
+    }
+
+    var val = function (n) { return form[n] && form[n].value ? form[n].value.trim() : ''; };
+    var payload = {
+      business_name: val('nomEntreprise'), sector: val('secteur'), city: val('ville'),
+      district: val('quartier'), founded_year: val('annee'), size: val('taille'),
+      manager_name: val('responsable'), contact_name: val('contact'),
+      whatsapp: val('whatsapp'), email: val('email'), preferred_channel: val('canal'),
+      website: val('site'),
+      socials: { facebook: val('facebook'), instagram: val('instagram'), tiktok: val('tiktok'), youtube: val('youtube'), autres: val('autresPlateformes') },
+      whatsapp_business: !!(form.whatsappBusiness && form.whatsappBusiness.checked),
+      problem: val('probleme'), goal: val('objectif'), difficulties: val('difficultes'),
+      features: val('fonctionnalites'), deadline: val('delai'), budget: val('budget'),
+      free_note: val('libre'), needs: needs, score: s.total,
+      breakdown: { presence: s.bars[0][1], organisation: s.bars[1][1], clarte: s.bars[2][1], suivi: s.bars[3][1] },
+      priorities: needs.slice(0, 3),
+      consent_processing: true,
+      consent_accuracy: !!(form.exactitude && form.exactitude.checked)
+    };
+
+    var cfg = window.DSBS_CONFIG || {};
+    if (cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY && window.fetch) {
+      fetch(cfg.SUPABASE_URL + '/rest/v1/rpc/submit_diagnostic', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: cfg.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + cfg.SUPABASE_ANON_KEY },
+        body: JSON.stringify({ payload: payload })
+      }).then(function (r) {
+        if (!r.ok) throw new Error('http ' + r.status);
+        return r.json();
+      }).then(function (ref) {
+        renderResult(String(ref).replace(/^"|"$/g, ''), true);
+      }).catch(function () { renderResult(localId, false); });
+    } else {
+      renderResult(localId, false);
+    }
   });
 
   /* Brouillon de session : evite de tout ressaisir si la connexion coupe. */
