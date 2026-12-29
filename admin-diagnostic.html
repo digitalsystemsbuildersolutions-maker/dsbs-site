@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace interne — Demandes de diagnostic | DSBS</title>
+<meta name="description" content="Espace interne DSBS réservé au suivi des demandes de diagnostic. Page non indexable.">
+<meta name="twitter:card" content="summary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+.admin-top{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin:22px 0 26px}
+.admin-top .field{margin:0;min-width:180px}
+table.admin{width:100%;border-collapse:collapse;font-size:14.5px}
+table.admin th,table.admin td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.admin th{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:400}
+table.admin tr:hover td{background:rgba(255,255,255,.02)}
+.st{font-size:12px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.st--new{color:var(--accent);border-color:var(--accent)}
+.st--work{color:var(--amber,#e2b53e);border-color:var(--amber,#e2b53e)}
+.st--done{color:var(--muted)}
+.detail{border:1px solid var(--line);border-radius:18px;padding:22px;margin-top:26px;background:var(--surface)}
+@media (max-width:760px){table.admin{display:block;overflow-x:auto;white-space:nowrap}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap head">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span>DSBS <span>· espace interne</span></a>
+</div></header>
+<main id="main" class="section">
+<div class="wrap">
+
+<section id="auth" class="card" style="max-width:440px;margin:0 auto;padding:28px;display:grid;gap:14px">
+<h1 class="display" style="font-size:1.6rem">Accès réservé</h1>
+<p class="small">Espace interne DSBS. Authentification obligatoire. Aucune donnée n'est affichée sans session administrateur validée.</p>
+<form id="login-form" class="form" novalidate>
+<div class="field"><label for="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="username" required></div>
+<div class="field"><label for="password">Mot de passe</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button class="btn btn--primary" type="submit">Se connecter</button>
+<p class="form-note" id="auth-msg" role="status" aria-live="polite"></p>
+</form>
+</section>
+
+<section id="app" hidden>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+<h2 class="display" style="font-size:1.6rem;margin:0">Demandes de diagnostic</h2>
+<button class="btn btn--ghost btn--sm" id="logout" type="button">Se déconnecter</button>
+</div>
+<p class="small" id="who"></p>
+<div class="grid-2" style="margin:18px 0">
+<div class="card" style="padding:16px"><span class="small">Demandes</span><p class="display" style="font-size:1.8rem;margin:4px 0 0" id="kpi-total">0</p></div>
+<div class="card" style="padding:16px"><span class="small">Nouvelles</span><p class="display" style="font-size:1.8rem;margin:4px 0 0" id="kpi-new">0</p></div>
+</div>
+<div class="field" style="max-width:420px"><label for="q">Rechercher</label><input id="q" placeholder="Référence, entreprise, ville"></div>
+<p class="form-note" id="list-msg" role="status" aria-live="polite"></p>
+<ul class="rows" id="rows" style="margin-top:14px"></ul>
+</section>
+
+</div>
+</main>
+<script src="assets/config.js" defer></script>
+<script src="assets/admin.js" defer></script>
+</body>
+</html>

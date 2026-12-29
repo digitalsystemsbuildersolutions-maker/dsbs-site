@@ -3,204 +3,187 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DSBS — Digital System Build Solutions</title>
-<meta name="description" content="DSBS conçoit des systèmes numériques simples pour les commerces et PME : présence en ligne, gestion des commandes, automatisation et IA. Diagnostic gratuit sur WhatsApp.">
-<meta property="og:title" content="DSBS — Votre business est visible. Mais est-il organisé pour vendre ?">
-<meta property="og:description" content="Présence en ligne, organisation des commandes, automatisation. Diagnostic gratuit pour les commerces et PME.">
+<title>DSBS | Systèmes numériques, IA et automatisation à Ouagadougou</title>
+<meta name="description" content="DSBS conçoit des sites, applications, agents IA et automatisations pour les entreprises et commerçants. Basé à Ouagadougou, Burkina Faso.">
+<meta name="theme-color" content="#070d0b">
 <meta property="og:type" content="website">
-<style>
-  :root{
-    --bg:#0a0f0d; --surface:#111917; --surface2:#16211e; --line:#22302c;
-    --text:#eef4f1; --muted:#9db0aa; --accent:#19c37d; --accent-dark:#0e8f5b;
-    --radius:18px; --max:1080px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    line-height:1.55; -webkit-font-smoothing:antialiased;
-  }
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
-  a{color:inherit;text-decoration:none}
-
-  header{position:sticky;top:0;z-index:20;background:rgba(10,15,13,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:12px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.5px}
-  .brand span.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);display:inline-block}
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    background:var(--accent);color:#04140d;font-weight:700;border-radius:999px;
-    padding:14px 22px;font-size:15px;transition:.18s ease;border:1px solid transparent;
-  }
-  .btn:hover{background:#22e08f;transform:translateY(-1px)}
-  .btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.small{padding:10px 18px;font-size:14px}
-
-  section{padding:64px 0}
-  h1{font-size:clamp(28px,6vw,46px);line-height:1.15;letter-spacing:-.5px}
-  h2{font-size:clamp(22px,4.2vw,32px);line-height:1.2;letter-spacing:-.3px;margin-bottom:12px}
-  h3{font-size:18px;margin-bottom:8px}
-  p.lead{color:var(--muted);font-size:clamp(15px,2.6vw,18px);max-width:640px}
-  .eyebrow{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:1.4px;text-transform:uppercase;margin-bottom:14px}
-
-  .hero{padding:72px 0 56px;background:
-    radial-gradient(900px 420px at 80% -10%, rgba(25,195,125,.16), transparent 60%),
-    radial-gradient(700px 380px at -10% 30%, rgba(25,195,125,.08), transparent 55%);}
-  .hero .lead{margin:18px 0 28px}
-  .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-
-  .proof{display:grid;grid-template-columns:1fr;gap:10px;margin-top:34px}
-  .chip{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px}
-  .chip i{width:18px;height:18px;border-radius:50%;background:rgba(25,195,125,.15);color:var(--accent);
-    display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:12px;flex:0 0 18px}
-
-  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:28px}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
-  .card p{color:var(--muted);font-size:15px}
-  .card .num{color:var(--accent);font-weight:800;font-size:13px;letter-spacing:1.6px;margin-bottom:10px;display:block}
-
-  .steps{counter-reset:s;display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
-  .step{display:flex;gap:14px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:16px}
-  .step .n{flex:0 0 34px;height:34px;border-radius:50%;background:var(--accent);color:#04140d;font-weight:800;
-    display:flex;align-items:center;justify-content:center}
-  .step p{color:var(--muted);font-size:14px}
-
-  .audience{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-  .audience span{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--muted)}
-
-  .contact{background:linear-gradient(180deg,rgba(25,195,125,.10),transparent 70%);border-top:1px solid var(--line)}
-  .contact-box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
-  .contact-links{display:flex;flex-direction:column;gap:12px;margin-top:20px}
-  .contact-links a{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:15px;word-break:break-word}
-  .contact-links a:hover{color:var(--accent)}
-
-  footer{border-top:1px solid var(--line);padding:26px 0;color:#7d8f89;font-size:13px}
-  .foot{display:flex;flex-direction:column;gap:6px}
-
-  @media(min-width:720px){
-    .grid{grid-template-columns:repeat(3,1fr)}
-    .steps{grid-template-columns:repeat(2,1fr)}
-    .proof{grid-template-columns:repeat(3,auto);justify-content:start;gap:26px}
-    .contact-box{display:flex;justify-content:space-between;align-items:center;gap:30px}
-    .contact-links{margin-top:0}
-    .foot{flex-direction:row;justify-content:space-between}
-  }
-</style>
+<meta property="og:site_name" content="Digital Systems Builder Solutions">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="DSBS | Systèmes numériques, IA et automatisation à Ouagadougou">
+<meta property="og:description" content="DSBS conçoit des sites, applications, agents IA et automatisations pour les entreprises et commerçants. Basé à Ouagadougou, Burkina Faso.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DSBS | Systèmes numériques, IA et automatisation à Ouagadougou">
+<meta name="twitter:description" content="DSBS conçoit des sites, applications, agents IA et automatisations pour les entreprises et commerçants. Basé à Ouagadougou, Burkina Faso.">
+<meta name="twitter:image" content="assets/og-image.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/dsbs-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dsbs-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header"><div class="wrap nav">
+<a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
+<button class="nav-toggle" aria-expanded="false" aria-controls="nav"><span aria-hidden="true"></span>Menu</button>
+<nav class="nav-links" id="nav" aria-label="Navigation principale">
+<a href="index.html" aria-current="page">Accueil</a>
+<a href="services.html">Services</a>
+<a href="realisations.html">Réalisations</a>
+<a href="ia-automatisation.html">IA</a>
+<a href="tech-ai.html">TECH & AI</a>
+<a href="express.html">EXPRESS</a>
+<a href="a-propos.html">À propos</a>
+<a href="diagnostic.html">Diagnostic</a>
+<a class="btn btn--primary btn--sm" href="contact.html">Contact</a>
+</nav></div></header><main id="main">
+<section class="hero"><div class="wrap hero-grid">
+<div>
+<p class="eyebrow">DSBS · Ouagadougou</p>
+<h1 class="display">Nous construisons les <span class="mark">systèmes numériques</span> qui font grandir votre activité.</h1>
+<p class="lede">Site, application, intelligence artificielle, automatisation. DSBS conçoit des outils simples à utiliser et solides dans le temps, pensés pour les entreprises, les commerçants et les organisations.</p>
+<div class="actions">
+<a class="btn btn--primary" href="services.html">Découvrir nos solutions <span class="arrow" aria-hidden="true">→</span></a>
+<a class="btn btn--ghost" href="https://wa.me/22664555112?text=Bonjour%20DSBS%2C%20je%20souhaite%20parler%20de%20mon%20projet">Discuter sur WhatsApp</a>
+<a class="btn btn--ghost" href="diagnostic.html">Diagnostic gratuit</a>
+</div>
+</div>
+<div class="hero-visual"><svg class="net" viewBox="0 0 420 420" role="img" aria-label="Schéma d'un système de nœuds connectés">
+<g class="edges">
+<path class="edge" d="M210 210 L96 118"/><path class="edge" d="M210 210 L330 104"/>
+<path class="edge" d="M210 210 L344 246"/><path class="edge" d="M210 210 L262 342"/>
+<path class="edge" d="M210 210 L104 302"/><path class="edge" d="M96 118 L330 104"/>
+<path class="edge" d="M104 302 L262 342"/><path class="edge" d="M344 246 L330 104"/>
+<path class="edge--flow" d="M96 118 L210 210 L330 104"/>
+<path class="edge--flow" d="M104 302 L210 210 L344 246"/>
+</g>
+<circle class="halo" cx="210" cy="210" r="62"/><circle class="halo" cx="210" cy="210" r="96" style="animation-delay:-1.6s"/>
+<circle class="node node--core" cx="210" cy="210" r="15"/>
+<circle class="node" cx="96" cy="118" r="9"/><circle class="node" cx="330" cy="104" r="9"/>
+<circle class="node" cx="344" cy="246" r="9"/><circle class="node" cx="262" cy="342" r="9"/>
+<circle class="node" cx="104" cy="302" r="9"/>
+<text x="210" y="252" text-anchor="middle">DSBS</text>
+<text x="96" y="100" text-anchor="middle">web</text>
+<text x="330" y="86" text-anchor="middle">ia</text>
+<text x="352" y="268" text-anchor="start">auto</text>
+<text x="262" y="368" text-anchor="middle">data</text>
+<text x="104" y="328" text-anchor="middle">mobile</text>
+</svg></div>
+</div></section>
 
-<header>
-  <div class="wrap nav">
-    <div class="brand"><span class="dot"></span> DSBS</div>
-    <a class="btn small" href="https://wa.me/22664555112?text=DIAGNOSTIC">Diagnostic gratuit</a>
-  </div>
-</header>
+<section class="section--tight"><div class="wrap">
+<div class="rule" style="margin-bottom:26px"></div>
+<div class="grid-2" style="gap:14px 34px">
+<p class="small" style="margin:0"><strong style="color:var(--text)">Site et applications</strong><br>Vitrine, outil métier, interface mobile.</p>
+<p class="small" style="margin:0"><strong style="color:var(--text)">IA et automatisation</strong><br>Agents, relances, traitement de l'information.</p>
+<p class="small" style="margin:0"><strong style="color:var(--text)">Applications installables</strong><br>Site accessible hors connexion, sans magasin d'applications.</p>
+<p class="small" style="margin:0"><strong style="color:var(--text)">Accompagnement</strong><br>Diagnostic, formation courte, suivi.</p>
+</div>
+</div></section>
 
-<main>
+<section class="section"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Domaines d'expertise</p>
+<h2>Quatre métiers, une même exigence de clarté.</h2></div>
+<div class="rows reveal">
+<div class="row"><span class="num">01</span><div><h3>Développement numérique</h3><p>Sites vitrines, applications web, interfaces métier. Un code lisible, rapide, sans dépendance inutile, qui reste maintenable dans le temps.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+<div class="row"><span class="num">02</span><div><h3>Solutions web et applicatives</h3><p>Des outils qui remplacent les cahiers et les tableurs : suivi des commandes, catalogue, prise de contact, tableau de bord simple.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+<div class="row"><span class="num">03</span><div><h3>Intelligence artificielle et automatisation</h3><p>Agents conversationnels, réponses automatiques, tri de l'information. L'IA là où elle fait gagner du temps, pas là où elle complique.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+<div class="row"><span class="num">04</span><div><h3>Accompagnement et formation</h3><p>Diagnostic de départ, mise en route, formation courte de vos équipes. Vous restez autonome sur vos outils.</p></div><span class="arrow" aria-hidden="true">→</span></div>
+</div>
+</div></section>
 
-  <section class="hero">
-    <div class="wrap">
-      <div class="eyebrow">Digital System Build Solutions</div>
-      <h1>Votre business est visible.<br>Mais est-il organisé pour vendre ?</h1>
-      <p class="lead">DSBS conçoit des systèmes numériques simples pour les commerces et PME :
-        présence en ligne, commandes centralisées, relances automatiques et IA utile.
-        Pas de jargon, des résultats mesurables.</p>
-      <div class="cta-row">
-        <a class="btn" href="https://wa.me/22664555112?text=DIAGNOSTIC">Obtenir mon diagnostic gratuit</a>
-        <a class="btn ghost" href="#services">Voir ce qu'on construit</a>
-      </div>
-      <div class="proof">
-        <div class="chip"><i>✓</i> Pensé mobile-first</div>
-        <div class="chip"><i>✓</i> Adapté à l'Afrique de l'Ouest</div>
-        <div class="chip"><i>✓</i> WhatsApp au centre du système</div>
-      </div>
-    </div>
-  </section>
+<section class="section" style="padding-top:0"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Nos solutions</p>
+<h2>Trois portes d'entrée, selon votre point de départ.</h2></div>
+<div class="grid-3 reveal">
+<article class="card"><span class="tag">Produit</span><h3>DSBS TECH &amp; AI</h3><p>Applications web et hybrides, outils métier, briques d'intelligence artificielle. L'univers technologique de DSBS.</p><p style="margin-top:16px"><a class="btn btn--ghost btn--sm" href="tech-ai.html">Explorer</a></p></article>
+<article class="card"><span class="tag">Offre</span><h3>DSBS BUSINESS EXPRESS</h3><p>Une présence numérique complète pour les commerces, restaurants et salons : mini-site, catalogue WhatsApp, QR code, visuels.</p><p style="margin-top:16px"><a class="btn btn--ghost btn--sm" href="express.html">Découvrir</a></p></article>
+<article class="card"><span class="tag">Sur mesure</span><h3>Projet spécifique</h3><p>Un besoin qui ne rentre dans aucune case : automatisation interne, agent conversationnel, outil de gestion dédié.</p><p style="margin-top:16px"><a class="btn btn--ghost btn--sm" href="contact.html">En parler</a></p></article>
+</div>
+</div></section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="eyebrow">Nos trois piliers</div>
-      <h2>Visibilité. Organisation. Automatisation.</h2>
-      <p class="lead">Trois problèmes qui coûtent des ventes chaque semaine, trois réponses concrètes.</p>
+<section class="section paper"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Nos avantages</p>
+<h2>Ce que vous y gagnez, concrètement.</h2></div>
+<div class="grid-2 reveal" style="gap:28px 44px">
+<div><h3 style="margin-bottom:8px">Être visible, vraiment</h3><p>Un site rapide, lisible sur téléphone, structuré pour être trouvé. Pas une brochure en ligne, un outil de travail.</p></div>
+<div><h3 style="margin-bottom:8px">Des commandes organisées</h3><p>Chaque demande devient une commande avec un statut. Plus rien ne se perd dans les conversations.</p></div>
+<div><h3 style="margin-bottom:8px">Moins de tâches répétitives</h3><p>Les relances, les réponses courantes et le tri de l'information peuvent se faire sans vous.</p></div>
+<div><h3 style="margin-bottom:8px">Vous gardez la main</h3><p>Formation courte, documentation, aucune dépendance à un prestataire pour modifier une phrase ou une photo.</p></div>
+</div>
+</div></section>
 
-      <div class="grid">
-        <div class="card">
-          <span class="num">01</span>
-          <h3>Présence en ligne</h3>
-          <p>Site vitrine rapide, fiche Google à jour, réseaux coordonnés. Un prospect vous trouve et comprend votre offre en moins de trente secondes.</p>
-        </div>
-        <div class="card">
-          <span class="num">02</span>
-          <h3>Organisation</h3>
-          <p>Commandes, clients et relances centralisés. Fini les messages perdus, les doublons et les ventes oubliées dans une conversation.</p>
-        </div>
-        <div class="card">
-          <span class="num">03</span>
-          <h3>Automatisation et IA</h3>
-          <p>Réponses automatiques, relances programmées, tableaux de bord clairs. Le système travaille pendant que vous servez vos clients.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="section"><div class="wrap">
+<div class="head reveal"><p class="eyebrow">Réalisations</p>
+<h2>Ce que nous produisons.</h2>
+<p class="lede" style="margin-top:14px">Les démonstrations sont identifiées comme telles. Nous ne présentons aucun client que nous n'avons pas servi.</p></div>
+<div class="tiles reveal">
+<article class="tile"><div class="thumb"><svg class="net" viewBox="0 0 420 420" role="img" aria-label="Schéma d'un système de nœuds connectés">
+<g class="edges">
+<path class="edge" d="M210 210 L96 118"/><path class="edge" d="M210 210 L330 104"/>
+<path class="edge" d="M210 210 L344 246"/><path class="edge" d="M210 210 L262 342"/>
+<path class="edge" d="M210 210 L104 302"/><path class="edge" d="M96 118 L330 104"/>
+<path class="edge" d="M104 302 L262 342"/><path class="edge" d="M344 246 L330 104"/>
+<path class="edge--flow" d="M96 118 L210 210 L330 104"/>
+<path class="edge--flow" d="M104 302 L210 210 L344 246"/>
+</g>
+<circle class="halo" cx="210" cy="210" r="62"/><circle class="halo" cx="210" cy="210" r="96" style="animation-delay:-1.6s"/>
+<circle class="node node--core" cx="210" cy="210" r="15"/>
+<circle class="node" cx="96" cy="118" r="9"/><circle class="node" cx="330" cy="104" r="9"/>
+<circle class="node" cx="344" cy="246" r="9"/><circle class="node" cx="262" cy="342" r="9"/>
+<circle class="node" cx="104" cy="302" r="9"/>
+<text x="210" y="252" text-anchor="middle">DSBS</text>
+<text x="96" y="100" text-anchor="middle">web</text>
+<text x="330" y="86" text-anchor="middle">ia</text>
+<text x="352" y="268" text-anchor="start">auto</text>
+<text x="262" y="368" text-anchor="middle">data</text>
+<text x="104" y="328" text-anchor="middle">mobile</text>
+</svg></div><div class="body"><span class="proto">Projet interne</span><h3 style="margin-top:12px">Site institutionnel DSBS</h3><p>Site statique, PWA installable, accessible hors connexion.</p></div></article>
+<article class="tile"><div class="thumb"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="24" y="20" width="60" height="80" rx="8" fill="none" stroke="#19c37d" stroke-opacity=".6" stroke-width="2"/><rect x="98" y="34" width="78" height="10" rx="5" fill="#19c37d" fill-opacity=".25"/><rect x="98" y="56" width="60" height="10" rx="5" fill="#19c37d" fill-opacity=".18"/><rect x="98" y="78" width="70" height="10" rx="5" fill="#19c37d" fill-opacity=".12"/></svg></div><div class="body"><span class="proto">Démonstration</span><h3 style="margin-top:12px">BUSINESS EXPRESS</h3><p>Mini-site commerce, catalogue WhatsApp et QR code.</p></div></article>
+<article class="tile"><div class="thumb"><svg viewBox="0 0 200 120" aria-hidden="true"><rect x="28" y="26" width="100" height="14" rx="7" fill="#19c37d" fill-opacity=".22"/><rect x="72" y="52" width="100" height="14" rx="7" fill="#19c37d" fill-opacity=".3"/><rect x="28" y="78" width="80" height="14" rx="7" fill="#19c37d" fill-opacity=".18"/></svg></div><div class="body"><span class="proto">Prototype</span><h3 style="margin-top:12px">Agent conversationnel</h3><p>Réponses guidées et prise de commande sur WhatsApp.</p></div></article>
+</div>
+<p style="margin-top:26px"><a class="btn btn--ghost" href="realisations.html">Voir les réalisations <span class="arrow" aria-hidden="true">→</span></a></p>
+</div></section>
 
-  <section style="background:var(--surface2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
-    <div class="wrap">
-      <div class="eyebrow">Méthode</div>
-      <h2>Comment ça se passe</h2>
-      <p class="lead">Quatre étapes, sans engagement de départ.</p>
-      <div class="steps">
-        <div class="step"><div class="n">1</div><div><h3>Diagnostic gratuit</h3><p>On regarde votre présence en ligne, votre flux de commandes et vos points de perte.</p></div></div>
-        <div class="step"><div class="n">2</div><div><h3>Plan d'action</h3><p>Priorités classées par impact et par budget, avec un délai réaliste.</p></div></div>
-        <div class="step"><div class="n">3</div><div><h3>Mise en place</h3><p>Site, organisation, automatisations. Testé, vérifié, documenté.</p></div></div>
-        <div class="step"><div class="n">4</div><div><h3>Suivi</h3><p>Mesures, ajustements et formation de votre équipe.</p></div></div>
-      </div>
-    </div>
-  </section>
+<section class="section paper"><div class="wrap center">
+<p class="eyebrow" style="justify-content:center">Parlons de votre projet</p>
+<h2 style="max-width:22ch;margin:0 auto 18px">Un besoin précis, ou simplement une idée à clarifier ?</h2>
+<p class="lede" style="margin:0 auto 30px">Un échange de dix minutes suffit souvent à savoir par quoi commencer.</p>
+<div class="actions" style="justify-content:center">
+<a class="btn btn--primary" href="https://wa.me/22664555112?text=Bonjour%20DSBS%2C%20je%20souhaite%20un%20diagnostic">Écrire sur WhatsApp</a>
+<a class="btn btn--ghost" href="contact.html">Formulaire de contact</a>
+</div>
+</div></section>
 
-  <section>
-    <div class="wrap">
-      <div class="eyebrow">Pour qui</div>
-      <h2>Conçu pour les commerces qui vendent déjà</h2>
-      <p class="lead">Vous avez des clients, mais votre organisation ne suit pas. C'est exactement notre terrain.</p>
-      <div class="audience">
-        <span>Commerces</span>
-        <span>Pharmacies</span>
-        <span>Restaurants</span>
-        <span>Prestataires de services</span>
-        <span>E-commerçants</span>
-        <span>Entrepreneurs</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <div>
-          <div class="eyebrow">Parlons de votre système</div>
-          <h2>Écrivez DIAGNOSTIC</h2>
-          <p class="lead">Réponse sous 24 h. Le diagnostic est gratuit et sans engagement.</p>
-        </div>
-        <div class="contact-links">
-          <a href="https://wa.me/22664555112?text=DIAGNOSTIC">WhatsApp : +226 64 55 51 12</a>
-          <a href="mailto:digitalsystembuildersolutions@gmail.com">digitalsystembuildersolutions@gmail.com</a>
-          <a href="https://www.instagram.com/abdoul_wahab_officiel">Instagram</a>
-          <a href="https://www.youtube.com/@digitalsystemsbuildersolutions">YouTube</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer>
-  <div class="wrap foot">
-    <div>© 2026 Digital System Build Solutions — Ouagadougou, Burkina Faso</div>
-    <div>Visibilité · Organisation · Automatisation</div>
-  </div>
-</footer>
-
-</body>
-</html>
+<section class="section--tight"><div class="wrap"><div class="card" style="padding:clamp(22px,3vw,34px);display:grid;gap:14px;justify-items:start">
+<p class="eyebrow">Diagnostic digital gratuit</p>
+<h2 style="margin:0;font-size:clamp(1.3rem,2.6vw,1.8rem)">Cinq étapes pour situer votre entreprise.</h2>
+<p class="small" style="margin:0;max-width:60ch">Décrivez votre activité, vos difficultés et vos objectifs. DSBS étudie votre situation et vous propose les services adaptés. Aucun engagement d'achat.</p>
+<a class="btn btn--primary" href="diagnostic.html">Commencer mon diagnostic <span class="arrow" aria-hidden="true">→</span></a>
+</div></div></section>
+</main><footer class="site-footer"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
+<p class="small" style="margin-top:14px;max-width:34ch">Systèmes numériques, intelligence artificielle et automatisation pour les entreprises, commerces et organisations. Ouagadougou, Burkina Faso.</p></div>
+<div><h3>Explorer</h3><ul>
+<li><a href="services.html">Services</a></li><li><a href="methode.html">Méthode</a></li>
+<li><a href="realisations.html">Réalisations</a></li><li><a href="ia-automatisation.html">IA et automatisation</a></li>
+<li><a href="tech-ai.html">DSBS TECH &amp; AI</a></li><li><a href="express.html">BUSINESS EXPRESS</a></li>
+<li><a href="a-propos.html">À propos</a></li></ul></div>
+<div><h3>Contact</h3><ul>
+<li><a href="https://wa.me/22664555112?text=Bonjour%20DSBS">WhatsApp +226 64 55 51 12</a></li>
+<li><a href="mailto:digitalsystembuildersolutions@gmail.com">Écrire un e-mail</a></li>
+<li><a href="contact.html">Formulaire de demande</a></li>
+<li><a href="https://www.instagram.com/abdoul_wahab_officiel">Instagram</a></li>
+<li><a href="https://www.youtube.com/@digitalsystemsbuildersolutions">YouTube</a></li></ul></div>
+</div>
+<div class="legal"><span>© 2026 Digital Systems Builder Solutions</span>
+<span>Ouagadougou, Burkina Faso</span>
+<span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span></div>
+</div></footer>
+<a class="wa-float" href="https://wa.me/22664555112?text=Bonjour%20DSBS" aria-label="Discuter avec DSBS sur WhatsApp">WhatsApp</a>
+<script src="assets/app.js" defer></script>
+</body></html>

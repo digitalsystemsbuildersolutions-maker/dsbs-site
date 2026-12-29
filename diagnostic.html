@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnostic digital gratuit | DSBS</title>
+<meta name="description" content="Cinq étapes pour comprendre votre entreprise, vos difficultés et vos objectifs. DSBS étudie votre situation et propose des services adaptés. Aucun engagement d'achat.">
+<meta name="theme-color" content="#070d0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Digital Systems Builder Solutions">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="Diagnostic digital gratuit | DSBS">
+<meta property="og:description" content="Cinq étapes pour comprendre votre entreprise et préparer une proposition adaptée.">
+<meta property="og:image" content="assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/fonts/dsbs-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dsbs-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu"><span aria-hidden="true">☰</span></button>
+    <nav class="nav-links" id="nav" aria-label="Navigation principale">
+      <a href="services.html">Services</a>
+      <a href="realisations.html">Réalisations</a>
+      <a href="ia-automatisation.html">IA</a>
+      <a href="tech-ai.html">TECH &amp; AI</a>
+      <a href="express.html">EXPRESS</a>
+      <a href="a-propos.html">À propos</a>
+      <a href="diagnostic.html">Diagnostic</a>
+<a class="btn btn--primary btn--sm" href="contact.html">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="diag">
+  <div class="wrap">
+    <p class="eyebrow">Diagnostic digital gratuit</p>
+    <h1 class="display" style="font-size:clamp(1.9rem,4vw,3rem);max-width:20ch">Comprendre avant de proposer.</h1>
+    <p class="lede" style="max-width:62ch">Pourquoi DSBS a besoin de ces informations ? Avant de vous proposer une solution numérique, nous souhaitons comprendre votre entreprise, votre activité, vos difficultés et vos objectifs. Ces informations nous permettent d'étudier votre situation, d'identifier vos besoins et de préparer une proposition adaptée aux services de DSBS.</p>
+    <p class="small">Votre participation ne vous engage à aucun achat. Vos informations sont utilisées uniquement dans le cadre du diagnostic et du suivi de votre demande, conformément à notre <a href="confidentialite.html">politique de confidentialité</a>.</p>
+
+    <form id="diag-form" class="form" novalidate style="margin-top:32px">
+      <ol class="progress" id="diag-progress" aria-label="Progression">
+        <li data-state="current">Entreprise</li>
+        <li data-state="todo">Présence</li>
+        <li data-state="todo">Besoins</li>
+        <li data-state="todo">Objectifs</li>
+        <li data-state="todo">Contact</li>
+      </ol>
+
+      <div class="step" data-step="1" data-active="true">
+        <h2>Votre entreprise</h2>
+        <p class="hint">Les champs marqués d'un astérisque sont obligatoires.</p>
+        <div class="grid-fields">
+          <div class="field"><label for="nomEntreprise">Nom de l'entreprise *</label><input id="nomEntreprise" name="nomEntreprise" autocomplete="organization" required></div>
+          <div class="field"><label for="responsable">Nom du responsable *</label><input id="responsable" name="responsable" autocomplete="name" required></div>
+          <div class="field"><label for="secteur">Secteur d'activité *</label>
+            <select id="secteur" name="secteur" required>
+              <option value="">Choisir</option>
+              <option>Commerce et boutique</option><option>Restauration et maquis</option>
+              <option>Salon de coiffure ou beauté</option><option>Artisanat et métiers manuels</option>
+              <option>Services aux entreprises</option><option>Association ou organisation</option>
+              <option>Éducation et formation</option><option>Santé</option><option>Autre</option>
+            </select></div>
+          <div class="field"><label for="ville">Ville *</label><input id="ville" name="ville" autocomplete="address-level2" required></div>
+          <div class="field"><label for="quartier">Quartier ou localisation</label><input id="quartier" name="quartier" autocomplete="address-line2"></div>
+          <div class="field"><label for="annee">Année de création</label><input id="annee" name="annee" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="2019"></div>
+          <div class="field field--full"><label for="taille">Taille de l'entreprise</label>
+            <select id="taille" name="taille"><option value="">Non précisé</option>
+              <option>Je travaille seul</option><option>2 à 5 personnes</option><option>6 à 20 personnes</option><option>Plus de 20 personnes</option></select></div>
+        </div>
+        <div class="step-nav"><span></span><button type="button" class="btn btn--primary" data-next>Continuer</button></div>
+      </div>
+
+      <div class="step" data-step="2">
+        <h2>Votre présence numérique</h2>
+        <p class="hint">Indiquez ce qui existe déjà, même si c'est incomplet.</p>
+        <div class="grid-fields">
+          <div class="field"><label for="site">Site Internet</label><input id="site" name="site" inputmode="url" placeholder="https://"></div>
+          <div class="field"><label for="facebook">Facebook</label><input id="facebook" name="facebook" placeholder="Lien de la page"></div>
+          <div class="field"><label for="instagram">Instagram</label><input id="instagram" name="instagram" placeholder="Lien du compte"></div>
+          <div class="field"><label for="tiktok">TikTok</label><input id="tiktok" name="tiktok" placeholder="Lien du compte"></div>
+          <div class="field"><label for="youtube">YouTube</label><input id="youtube" name="youtube" placeholder="Lien de la chaîne"></div>
+          <div class="field"><label for="autresPlateformes">Autres plateformes</label><input id="autresPlateformes" name="autresPlateformes" placeholder="LinkedIn, WhatsApp Status…"></div>
+          <div class="field field--full"><ul class="chips">
+            <li><label><input type="checkbox" name="whatsappBusiness" value="oui"> J'utilise WhatsApp Business</label></li>
+          </ul></div>
+        </div>
+        <div class="step-nav"><button type="button" class="btn btn--ghost" data-prev>Retour</button><button type="button" class="btn btn--primary" data-next>Continuer</button></div>
+      </div>
+
+      <div class="step" data-step="3">
+        <h2>Ce dont vous avez besoin</h2>
+        <p class="hint">Sélectionnez tout ce qui vous concerne, même à l'état d'idée.</p>
+        <ul class="chips">
+          <li><label><input type="checkbox" name="besoins" value="site"> Création de site Internet</label></li>
+          <li><label><input type="checkbox" name="besoins" value="android"> Application Android</label></li>
+          <li><label><input type="checkbox" name="besoins" value="gestion"> Application de gestion</label></li>
+          <li><label><input type="checkbox" name="besoins" value="automatisation"> Automatisation</label></li>
+          <li><label><input type="checkbox" name="besoins" value="ia"> Intelligence artificielle</label></li>
+          <li><label><input type="checkbox" name="besoins" value="social"> Gestion des réseaux sociaux</label></li>
+          <li><label><input type="checkbox" name="besoins" value="visuels"> Création de visuels</label></li>
+          <li><label><input type="checkbox" name="besoins" value="video"> Production vidéo</label></li>
+          <li><label><input type="checkbox" name="besoins" value="cyber"> Cybersécurité</label></li>
+          <li><label><input type="checkbox" name="besoins" value="communication"> Communication digitale</label></li>
+          <li><label><input type="checkbox" name="besoins" value="identite"> Identité visuelle</label></li>
+          <li><label><input type="checkbox" name="besoins" value="autre"> Autres besoins</label></li>
+        </ul>
+        <div class="step-nav"><button type="button" class="btn btn--ghost" data-prev>Retour</button><button type="button" class="btn btn--primary" data-next>Continuer</button></div>
+      </div>
+
+      <div class="step" data-step="4">
+        <h2>Vos objectifs et vos difficultés</h2>
+        <p class="hint">Plus c'est précis, plus la proposition sera juste.</p>
+        <div class="grid-fields">
+          <div class="field field--full"><label for="probleme">Principal problème rencontré *</label><textarea id="probleme" name="probleme" required placeholder="Ce qui vous fait perdre du temps ou des clients aujourd'hui"></textarea></div>
+          <div class="field field--full"><label for="objectif">Objectif commercial</label><textarea id="objectif" name="objectif" placeholder="Vendre davantage, être trouvé, organiser les commandes…"></textarea></div>
+          <div class="field field--full"><label for="difficultes">Difficultés numériques</label><input id="difficultes" name="difficultes" placeholder="Connexion lente, pas de site, pas de photos, peu de temps…"></div>
+          <div class="field field--full"><label for="fonctionnalites">Fonctionnalités recherchées</label><input id="fonctionnalites" name="fonctionnalites" placeholder="Catalogue, commande WhatsApp, prise de rendez-vous…"></div>
+          <div class="field"><label for="delai">Délai souhaité</label>
+            <select id="delai" name="delai"><option value="">Non précisé</option>
+              <option>Tout de suite</option><option>Dans le mois</option><option>Dans les trois mois</option><option>Cette année</option></select></div>
+          <div class="field"><label for="budget">Budget indicatif (FCFA)</label>
+            <select id="budget" name="budget"><option value="">Je préfère en parler</option>
+              <option>Moins de 50 000</option><option>50 000 à 150 000</option>
+              <option>150 000 à 400 000</option><option>Plus de 400 000</option></select></div>
+          <div class="field field--full"><label for="libre">Autre chose à nous dire</label><textarea id="libre" name="libre" placeholder="Facultatif"></textarea></div>
+        </div>
+        <div class="step-nav"><button type="button" class="btn btn--ghost" data-prev>Retour</button><button type="button" class="btn btn--primary" data-next>Continuer</button></div>
+      </div>
+
+      <div class="step" data-step="5">
+        <h2>Comment vous joindre</h2>
+        <p class="hint">DSBS vous répond sur le canal de votre choix.</p>
+        <div class="grid-fields">
+          <div class="field"><label for="contact">Nom du contact *</label><input id="contact" name="contact" autocomplete="name" required></div>
+          <div class="field"><label for="whatsapp">Numéro WhatsApp *</label><input id="whatsapp" name="whatsapp" inputmode="tel" autocomplete="tel" placeholder="+226 70 00 00 00" required></div>
+          <div class="field"><label for="email">E-mail (facultatif)</label><input id="email" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="canal">Canal de contact préféré</label>
+            <select id="canal" name="canal"><option>WhatsApp</option><option>Téléphone</option><option>E-mail</option></select></div>
+          <div class="field field--full"><ul class="chips">
+            <li><label><input type="checkbox" id="consentement" name="consentement" required> J'accepte que DSBS utilise ces informations pour étudier ma demande. *</label></li>
+            <li><label><input type="checkbox" id="exactitude" name="exactitude" required> Je confirme l'exactitude des informations fournies. *</label></li>
+          </ul></div>
+        </div>
+        <p class="form-note" id="diag-note">Ce diagnostic prépare une synthèse et un message WhatsApp. Aucune donnée n'est enregistrée sur un serveur tant que le stockage sécurisé n'est pas activé.</p>
+        <div class="step-nav"><button type="button" class="btn btn--ghost" data-prev>Retour</button><button type="submit" class="btn btn--primary">Voir mon diagnostic</button></div>
+      </div>
+
+      <p class="form-note" id="diag-error" role="alert" hidden></p>
+    </form>
+
+    <section id="diag-result" class="result" hidden aria-live="polite" style="margin-top:34px">
+      <p class="eyebrow">Votre diagnostic préliminaire</p>
+      <div class="score"><b id="res-score">0</b><span>/ 100 de maturité numérique</span></div>
+      <p class="notice" id="res-save" hidden></p>
+<p class="small" id="res-id"></p>
+      <ul class="bars" id="res-bars"></ul>
+      <h2 style="font-size:1.3rem;margin:28px 0 8px">Vos priorités</h2>
+      <ul class="rows" id="res-priorites"></ul>
+      <h2 style="font-size:1.3rem;margin:28px 0 8px">Services DSBS adaptés</h2>
+      <ul class="rows" id="res-services"></ul>
+      <p class="small" style="margin-top:20px">Ce score est indicatif et explicable : il repose uniquement sur vos réponses. Ce n'est pas un audit technique complet. DSBS vous recontacte pour approfondir.</p>
+      <p style="margin-top:22px"><a class="btn btn--primary" id="res-wa" href="#" target="_blank" rel="noopener">Envoyer ma synthèse sur WhatsApp</a>
+      <a class="btn btn--ghost" href="services.html">Voir les services</a></p>
+    </section>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="foot-grid">
+      <div><p class="brand"><span class="dot" aria-hidden="true"></span><span>DSBS<small>Digital Systems Builder Solutions</small></span></p>
+        <p class="small">Sites, applications, IA et automatisation pour les entreprises, commerçants et organisations du Burkina Faso.</p></div>
+      <div><p class="small"><strong>Services</strong></p>
+        <p class="small"><a href="services.html">Nos services</a><br><a href="express.html">BUSINESS EXPRESS</a><br><a href="ia-automatisation.html">IA et automatisation</a><br><a href="methode.html">Notre méthode</a></p></div>
+      <div><p class="small"><strong>Contact</strong></p>
+        <p class="small"><a href="https://wa.me/22664555112">WhatsApp</a><br><a href="mailto:digitalsystembuildersolutions@gmail.com">E-mail</a><br>Ouagadougou, Burkina Faso</p></div>
+    </div>
+    <p class="small" style="margin-top:26px"><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a> · © <span id="year">2026</span> DSBS</p>
+  </div>
+</footer>
+<script src="assets/config.js" defer></script>
+<script src="assets/app.js" defer></script>
+<script src="assets/diagnostic.js" defer></script>
+</body>
+</html>
