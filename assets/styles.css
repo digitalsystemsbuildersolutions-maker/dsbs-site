@@ -222,6 +222,8 @@ p a,.small a,.row p a,main a:not(.btn):not(.brand):not(.wa-float):not(.skip){tex
   .tiles{grid-template-columns:1fr 1fr}
   .foot-grid{grid-template-columns:1.6fr 1fr 1fr}
 }
+
+@media (min-width:720px) and (max-width:1023px){.nav-links{gap:14px}.nav-links a{font-size:13px}}
 @media(min-width:1024px){
   .hero-grid{grid-template-columns:1.05fr .95fr}
   .split{grid-template-columns:1fr 1fr}
